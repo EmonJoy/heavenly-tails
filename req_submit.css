@@ -1,35 +1,58 @@
+
 * {
     box-sizing: border-box;
-    font-family: times new roman;
+    font-family: "Times New Roman", serif;
 }
 
 body {
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/img2.jpg');
-    background-size: cover;         
-    background-position: center;     
-    background-repeat: no-repeat;    
-    background-attachment: fixed;   
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.4),
+        rgba(0, 0, 0, 0.4)
+    ), url('images/img2.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 
     margin: 0;
     padding: 20px;
+
+    min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
 }
 
-center {
-    background: rgba(255, 255, 255, 0.88); 
-    backdrop-filter: blur(2px);
+main {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    
+
     padding: 35px 30px;
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.4);
+
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    
+
     width: 100%;
-    max-width: 400px;
+    max-width: 450px;
+}
+
+table {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+}
+
+table a {
+    text-decoration: none;
+    color: #4338ca;
+    font-weight: bold;
 }
 
 h1 {
@@ -37,43 +60,61 @@ h1 {
     margin-bottom: 25px;
     font-size: 26px;
     font-weight: bold;
-    font-family: times new roman;
 }
 
-
 label {
-   
+    display: inline-block;
     margin-bottom: 8px;
     font-size: 16px;
     font-weight: bold;
     color: #000000;
 }
 
-
 input[type="file"],
-select {
+select,
+textarea {
     width: 100%;
     padding: 10px 12px;
     border: 2px solid #cbd5e1;
     border-radius: 6px;
     font-size: 14px;
     background-color: #ffffff;
-    cursor: pointer;
 }
 
+textarea {
+    resize: vertical;
+}
 
 button[type="submit"] {
     padding: 10px 18px;
     border: none;
     border-radius: 6px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     background-color: #4338ca;
-    color: #000000;
+    color: #ffffff;
     margin-top: 10px;
 }
 
 button[type="submit"]:hover {
-    background-color: #d4d9e4;
+    background-color: #312e81;
+}
+table {
+    background-color: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+table a {
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+table a:hover {
+    background-color: #2ecc71;
+    color: white;
 }

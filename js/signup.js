@@ -10,7 +10,7 @@ document.getElementById('signupForm').addEventListener('submit', function(event)
     if (!email.includes('@')) {
         alert('Please enter a valid email address containing @');
         return;
-    } 
+    }   
     else if (phone.length !== 11) {
         alert('Phone number must be 11 digits long!');
         return;

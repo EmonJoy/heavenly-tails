@@ -1,36 +1,83 @@
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Submit Request</title>
+
     <link rel="stylesheet" href="req_submit.css">
 </head>
-<body>
-    <center>
-        <h1>Submit a Rescue Request</h1>
-    
-        <form action="/submit" method="POST" enctype="multipart/form-data">
-            
-         
-            <label for="photo-upload">Upload Photo:</label><br>
-            <input type="file" id="photo-upload" name="photo"><br><br>
-            
 
-            <label for="animal-select">Select type of animal:</label><br>
-            <select id="animal-select" name="animal">
-                <option value="" disabled selected>-- Please select an option --</option>
+<body>
+
+
+    <table align="center" cellpadding="10">
+        <tr>
+            <td><a href="dashboard.html">Home</a></td>
+            <td><a href="req_submit.html">Submit a Rescue Request</a></td>
+            <td><a href="account_manage.html">Profile</a></td>
+            <td><a href="login.html">Logout</a></td>
+        </tr>
+    </table>
+
+    <main align="center">
+
+        <h1>Submit a Rescue Request</h1>
+
+
+        <form action="/dashboard.html" method="POST"
+              enctype="multipart/form-data">
+
+
+            <label for="photo-upload">Upload Photo:</label><br>
+
+            <input
+                type="file"
+                id="photo-upload"
+                name="photo"
+                accept="image/*"
+                required
+            ><br><br>
+
+
+            <label for="animal-select">
+                Select Type of Animal:
+            </label><br>
+
+            <select id="animal-select" name="animal" required>
+                <option value="" disabled selected>
+                    -- Please select an option --
+                </option>
+
                 <option value="Dog">Dog</option>
                 <option value="Cat">Cat</option>
-                <option value="other">Other</option>
+                <option value="Other">Other</option>
             </select><br><br>
 
-            <label for="description">Description:</label><br>
-            <textarea id="description" name="description" rows="4" cols="50" placeholder="Provide details about the animal and the situation..." required></textarea><br><br>
 
-          
-            <button type="submit">Submit Request</button>
+
+            <label for="description">Description:</label><br>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="4"
+                cols="50"
+                placeholder="Provide details about the animal and the situation..."
+                required
+            ></textarea><br><br>
+
+
+
+            <button type="submit">
+                Submit Request
+            </button>
 
         </form>
-    </center>
+
+    </main>
+
 </body>
 </html>
