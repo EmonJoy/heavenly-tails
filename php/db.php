@@ -2,7 +2,7 @@
 $host = "localhost";
 $user = "root";
 $password = "";
-$dbName = "firstdb";
+$dbName = "heavenly_tails";
 
 // Connect to MySQL
 $conn = mysqli_connect($host, $user, $password);
