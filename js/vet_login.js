@@ -2,7 +2,8 @@ document.getElementById('loginForm').addEventListener('submit', function(event) 
 
     event.preventDefault();
 
-    let email = document.getElementById('email').value;
+    let email = document.getElementById('email').value.trim();
+    let license = document.getElementById('license').value.trim();
     let password = document.getElementById('password').value;
 
     let message = document.getElementById('resetSuccess');
@@ -21,6 +22,11 @@ document.getElementById('loginForm').addEventListener('submit', function(event) 
         return;
     }
 
+    if (license === '') {
+        message.innerHTML = "Please enter your vet license ID.";
+        return;
+    }
+
     if (password.length < 8) {
         message.innerHTML = "Password must be at least 8 characters long.";
         return;
@@ -28,6 +34,7 @@ document.getElementById('loginForm').addEventListener('submit', function(event) 
 
     message.style.color = 'green';
     message.innerHTML = "Login validation successful!";
+    window.location.href = 'vet_guidance.html';
 
 
 });
