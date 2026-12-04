@@ -1,4 +1,5 @@
 <?php
+    session_start();
     include_once "db.php";
     $email = $_POST["email"];
     $password = $_POST['password'];
@@ -14,6 +15,7 @@
     $sql_email = $row['email'];
 
     if($email == $sql_email && $password == $sql_pass){
+        $_SESSION["user_mail"]=$email;
         header("Location: ../dashboard.html");
         exit();
 
