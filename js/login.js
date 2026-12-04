@@ -19,13 +19,16 @@ document.getElementById('loginForm').addEventListener('submit', function(event) 
     message.style.padding = '10px';
 
 
-    if (!email.includes('@') || !email.includes('.')) {
-        message.innerHTML = "Please enter a valid email address.";
+  if (!email.includes('@') || !email.includes('.')) {
+      event.preventDefault();
+      message.innerHTML = "Please enter a valid email address.";
+
         return;
     }
 
 
-    if (password.length < 8) {
+  if (password.length < 8) {
+      event.preventDefault();
         message.innerHTML = "Password must be at least 8 characters long.";
         return;
     }
