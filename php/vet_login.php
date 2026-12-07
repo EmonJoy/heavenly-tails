@@ -1,25 +1,23 @@
 <?php
+    session_start();
     include_once "db.php";
 
-    $email = $_POST["email"];
-    $license = $_POST["license"];
-    $password = $_POST["password"];
+    $email = $_POST["email"] ?? "";
+    $license = $_POST["license"] ?? "";
+    $password = $_POST["password"] ?? "";
 
-    $sql= "Select * from vet_users where email='$email'";
-    $sql_runner = mysqli_query($conn, $sql);
+    $stmt = mysqli_prepare($conn, "SELECT email, license_number, password FROM vet_users WHERE email = ?");
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_bind_result($stmt, $sql_email, $sql_license, $sql_pass);
 
-    $row = mysqli_fetch_assoc($sql_runner);
-
-    $sql_pass = $row["password"];
-    $sql_email= &row["email"];
-    $sql_license=$row["license"];
-
-    if($email==$sql_email && $password == $sql_pass && $license ==$sql_license){
-        header("Location: ../vet_awareness");
+    if (mysqli_stmt_fetch($stmt) && $email === $sql_email && $password === $sql_pass && $license === $sql_license) {
+        $_SESSION["user_license"] = $license;
+        header("Location: ../vet_awareness.html");
         exit();
-    }else{
+    } else {
         echo "password wrong";
     }
 
-
+    mysqli_stmt_close($stmt);
 ?>

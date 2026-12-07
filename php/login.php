@@ -16,7 +16,7 @@
 
     if($email == $sql_email && $password == $sql_pass){
         $_SESSION["user_mail"]=$email;
-        header("Location: ../dashboard.html");
+        header("Location: ../dashboard.php");
         exit();
 
     }else{

@@ -1,3 +1,12 @@
+<?php
+    if(isset($_SESSION["user_mail"])){
+        header("Location: dashboard.php");
+        exit();
+    }
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -51,7 +60,7 @@
             <br>
 
             <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
-            <p>Are you a Veterinarian? <a href="vet_login.html">Vet Login</a></p>
+            <p>Are you a Veterinarian? <a href="vet_login.php">Vet Login</a></p>
         </center>
         <script src="js/login.js"></script>
     </body>
