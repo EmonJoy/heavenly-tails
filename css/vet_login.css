@@ -4,7 +4,7 @@
 }
 
 body {
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/adopt_me_cat.gif');
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../images/adopt_me_cat.gif');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -19,12 +19,12 @@ body {
 
 center {
     background-color: rgba(255, 255, 255, 0.92);
-    padding: 30px 30px;
+    padding: 35px 30px;
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.4);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     width: 100%;
-    max-width: 520px;
+    max-width: 430px;
 }
 
 h1 {
@@ -49,20 +49,12 @@ table {
 
 input[type="text"],
 input[type="email"],
-input[type="tel"],
-input[type="password"],
-select {
+input[type="password"] {
     width: 100%;
     padding: 10px 12px;
     border: 2px solid #cbd5e1;
     border-radius: 6px;
     font-size: 14px;
-    background-color: white;
-}
-
-input[type="radio"] {
-    margin-left: 8px;
-    cursor: pointer;
 }
 
 input[type="submit"],

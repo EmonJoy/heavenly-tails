@@ -7,7 +7,7 @@
 
     <title>Submit Request</title>
 
-    <link rel="stylesheet" href="req_submit.css">
+    <link rel="stylesheet" href="../css/req_submit.css">
 </head>
 
 <body>
@@ -16,10 +16,10 @@
     <table align="center" cellpadding="10">
         <tr>
             <td><a href="dashboard.php">Home</a></td>
-            <td><a href="req_submit.html">Submit a Rescue Request</a></td>
-            <td><a href="vet_awareness.html">Vet Care</a></td>
-            <td><a href="account_manage.html">Profile</a></td>
-            <td><a href="login.php">Logout</a></td>
+            <td><a href="req_submit.php">Submit a Rescue Request</a></td>
+            <td><a href="vet_awareness.php">Vet Care</a></td>
+            <td><a href="account_manage.php">Profile</a></td>
+            <td><a href="../Controller/AuthController.php?action=logout">Logout</a></td>
         </tr>
     </table>
 
@@ -28,7 +28,7 @@
         <h1>Submit a Rescue Request</h1>
 
 
-        <form action="/dashboard.php" method="POST"
+        <form action="dashboard.php" method="POST"
               enctype="multipart/form-data">
 
 

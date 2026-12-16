@@ -3,7 +3,7 @@
 
 <head>
     <title>Pet Image and Problem Sharing</title>
-    <link rel="stylesheet" href="pet_problem_share.css">
+    <link rel="stylesheet" href="../css/pet_problem_share.css">
 </head>
 
 <body>
@@ -15,11 +15,11 @@
     <div class="layout">
 
         <div class="sidebar">
-            <a href="vet_awareness.html">Healthcare Awareness</a>
-            <a href="vet_consultation.html">Vet Consultation</a>
-            <a href="pet_problem_share.html">Share Pet Problem</a>
-            <a href="vet_guidance.html">Medical Guidance</a>
-            <a href="emergency_care.html">Emergency Care</a>
+            <a href="vet_awareness.php">Healthcare Awareness</a>
+            <a href="vet_consultation.php">Vet Consultation</a>
+            <a href="pet_problem_share.php">Share Pet Problem</a>
+            <a href="vet_guidance.php">Medical Guidance</a>
+            <a href="emergency_care.php">Emergency Care</a>
             <a href="vet_login.php">Vet Login / Register</a>
             <a href="dashboard.php">Back to Dashboard</a>
         </div>

@@ -3,7 +3,7 @@
 
 <head>
     <title>Change Password</title>
-    <link rel="stylesheet" href="change_password.css">
+    <link rel="stylesheet" href="../css/change_password.css">
 </head>
 
 <body>
@@ -31,7 +31,7 @@
 
         </form>
 
-        <p><a href="account_manage.html">Back to Account Management</a></p>
+        <p><a href="account_manage.php">Back to Account Management</a></p>
 
     </div>
 

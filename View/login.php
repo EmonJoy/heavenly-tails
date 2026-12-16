@@ -1,4 +1,5 @@
 <?php
+    session_start();
     if(isset($_SESSION["user_mail"])){
         header("Location: dashboard.php");
         exit();
@@ -14,7 +15,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Login</title>
-        <link rel="stylesheet" href="login.css">
+        <link rel="stylesheet" href="../css/login.css">
     </head>
 
     <body>
@@ -25,7 +26,8 @@
 
 
 
-            <form id="loginForm" action="php/login.php" method="POST">
+            <form id="loginForm" action="../Controller/AuthController.php" method="POST">
+                <input type="hidden" name="action" value="login">
                 <table cellpadding="8" cellspacing="5">
 
                     <tr>
@@ -59,10 +61,10 @@
 
             <br>
 
-            <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+            <p>Don't have an account? <a href="signup.php">Sign Up</a></p>
             <p>Are you a Veterinarian? <a href="vet_login.php">Vet Login</a></p>
         </center>
-        <script src="js/login.js"></script>
+        <script src="../js/login.js"></script>
     </body>
 
 </html>

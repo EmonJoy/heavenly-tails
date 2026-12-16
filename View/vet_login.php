@@ -3,7 +3,7 @@
 
     if(isset($_SESSION["user_license"]))
     {
-        header("Location: vet_awareness.html");
+        header("Location: vet_awareness.php");
         exit();
     }
 
@@ -15,7 +15,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Veterinarian Login</title>
-    <link rel="stylesheet" href="vet_login.css">
+    <link rel="stylesheet" href="../css/vet_login.css">
 </head>
 
 <body>
@@ -23,7 +23,8 @@
         <h1>Havenly Tails</h1>
         <h2>Veterinarian Login</h2>
 
-        <form id="loginForm" action="php/vet_login.php" method="POST">
+        <form id="loginForm" action="../Controller/VetController.php" method="POST">
+            <input type="hidden" name="action" value="vet_login">
             <table cellpadding="8" cellspacing="5">
 
                 <tr>
@@ -55,11 +56,11 @@
 
         <br>
         <hr>
-        <p>New Veterinarian? <a href="vet_signup.html">Register here</a></p>
+        <p>New Veterinarian? <a href="vet_signup.php">Register here</a></p>
         <p>General User? <a href="login.php">User Login</a></p>
 
     </center>
-    <script src="js/vet_login.js?v=2"></script>
+    <script src="../js/vet_login.js?v=2"></script>
 </body>
 
 </html>

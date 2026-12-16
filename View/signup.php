@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Sign Up</title>
-        <link rel="stylesheet" href="signup.css">
+        <link rel="stylesheet" href="../css/signup.css">
     </head>
 
     <body>
@@ -15,7 +15,8 @@
 
             <br>
 
-            <form action="php/signup.php" method="post" id="signupForm">
+            <form action="../Controller/AuthController.php" method="post" id="signupForm">
+                <input type="hidden" name="action" value="signup">
                 <table cellpadding="8" cellspacing="5">
 
 
@@ -74,9 +75,9 @@
             <br>
             <hr width="400">
             <p>Already have an account? <a href="login.php">Login here</a></p>
-            <p>Are you a Veterinarian? <a href="vet_signup.html">Vet Registration</a></p>
+            <p>Are you a Veterinarian? <a href="vet_signup.php">Vet Registration</a></p>
         </center>
-         <script src="js/signup.js"></script>
+         <script src="../js/signup.js"></script>
     </body>
 
 </html>

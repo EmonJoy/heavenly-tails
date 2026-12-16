@@ -3,7 +3,7 @@
 
 <head>
     <title>Edit Profile</title>
-    <link rel="stylesheet" href="edit_profile.css">
+    <link rel="stylesheet" href="../css/edit_profile.css">
 </head>
 
 <body>
@@ -34,7 +34,7 @@
 
         </form>
 
-        <p><a href="account_manage.html">Back to Account Management</a></p>
+        <p><a href="account_manage.php">Back to Account Management</a></p>
 
     </div>
 

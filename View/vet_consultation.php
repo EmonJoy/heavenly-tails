@@ -3,7 +3,7 @@
 
 <head>
     <title>Veterinary Consultation</title>
-    <link rel="stylesheet" href="vet_consultation.css">
+    <link rel="stylesheet" href="../css/vet_consultation.css">
 </head>
 
 <body>
@@ -15,12 +15,12 @@
     <div class="layout">
 
         <div class="sidebar">
-            <a href="vet_awareness.html">Healthcare Awareness</a>
-            <a href="vet_consultation.html">Vet Consultation</a>
-            <a href="pet_problem_share.html">Share Pet Problem</a>
-            <a href="vet_guidance.html">Medical Guidance</a>
-            <a href="emergency_care.html">Emergency Care</a>
-            <a href="php/vet_logout.php">Vet Logout</a>
+            <a href="vet_awareness.php">Healthcare Awareness</a>
+            <a href="vet_consultation.php">Vet Consultation</a>
+            <a href="pet_problem_share.php">Share Pet Problem</a>
+            <a href="vet_guidance.php">Medical Guidance</a>
+            <a href="emergency_care.php">Emergency Care</a>
+            <a href="../Controller/VetController.php?action=vet_logout">Vet Logout</a>
             <a href="dashboard.php">Back to Dashboard</a>
         </div>
 

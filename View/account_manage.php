@@ -3,7 +3,7 @@
 
 <head>
     <title>Account Management</title>
-    <link rel="stylesheet" href="account_manage.css">
+    <link rel="stylesheet" href="../css/account_manage.css">
 </head>
 
 <body>
@@ -15,9 +15,9 @@
     <div class="layout">
 
         <div class="sidebar">
-            <a href="account_manage.html">My Posts</a>
-            <a href="edit_profile.html">View and Edit Profile</a>
-            <a href="change_password.html">Change / Reset Password</a>
+            <a href="account_manage.php">My Posts</a>
+            <a href="edit_profile.php">View and Edit Profile</a>
+            <a href="change_password.php">Change / Reset Password</a>
         </div>
 
         <div class="container">
