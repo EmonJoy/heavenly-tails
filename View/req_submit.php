@@ -1,4 +1,11 @@
+<?php
+session_start();
 
+if(!isset($_SESSION["user_mail"])){
+    header("Location: login.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,8 +35,9 @@
         <h1>Submit a Rescue Request</h1>
 
 
-        <form action="dashboard.php" method="POST"
+        <form action="../Controller/RescueController.php" method="POST"
               enctype="multipart/form-data">
+            <input type="hidden" name="action" value="submit_rescue">
 
 
             <label for="photo-upload">Upload Photo:</label><br>
@@ -70,7 +78,10 @@
                 required
             ></textarea><br><br>
 
-
+            <label for="share-phone">
+                <input type="checkbox" id="share-phone" name="share_phone" value="1">
+                Want to share your phone number?
+            </label><br><br>
 
             <button type="submit">
                 Submit Request

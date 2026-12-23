@@ -68,3 +68,21 @@ a {
 a:hover {
     text-decoration: underline;
 }
+
+.success-msg {
+    background-color: #eafaf1;
+    color: #27ae60;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.error-msg {
+    background-color: #fdecea;
+    color: #c0392b;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 14px;
+}

@@ -21,6 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $sql_email = $row['email'] ?? "";
 
         if ($email == $sql_email && $password == $sql_pass) {
+            unset($_SESSION["user_license"]);
             $_SESSION["user_mail"] = $email;
             header("Location: ../View/dashboard.php");
             exit();

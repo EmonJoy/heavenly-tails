@@ -1,12 +1,19 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f7f6;
+    background: linear-gradient(
+        rgba(255, 255, 255, 0.75),
+        rgba(255, 255, 255, 0.75)
+    ), url('../images/adopt_me_cat.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     margin: 0;
     padding: 20px;
 }
 
 table {
-    background-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.92);
     border-radius: 6px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
@@ -25,7 +32,199 @@ table a:hover {
 }
 
 h1 {
-   
+
     padding-top: 40px;
     color: #2c3e50;
+}
+
+.success-msg {
+    max-width: 720px;
+    margin: 10px auto;
+    background-color: #eafaf1;
+    color: #27ae60;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid #2ecc71;
+}
+
+.error-msg {
+    max-width: 720px;
+    margin: 10px auto;
+    background-color: #fdecea;
+    color: #c0392b;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid #e74c3c;
+}
+
+.reports-container {
+    max-width: 720px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.no-reports {
+    text-align: center;
+    color: #555;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.report-card {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.report-header {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.report-author {
+    font-weight: bold;
+    font-size: 17px;
+    color: #2c3e50;
+}
+
+.report-time {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-top: 2px;
+}
+
+.report-animal {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #eafaf1;
+    color: #27ae60;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin: 0 0 8px 0;
+    font-size: 13px;
+}
+
+.report-awareness {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #e8f4fd;
+    color: #2980b9;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin: 0 0 8px 0;
+    font-size: 13px;
+}
+
+.report-emergency {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #fdecea;
+    color: #c0392b;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.report-guidance {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #f4ecf7;
+    color: #8e44ad;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.awareness-title {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #2c3e50;
+}
+
+.report-desc {
+    margin: 0 0 14px 0;
+    font-size: 15.5px;
+    color: #333;
+    line-height: 1.55;
+}
+
+.report-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+.contact-section {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #eeeeee;
+}
+
+.contact-btn {
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.contact-btn:hover {
+    background-color: #1a252f;
+}
+
+.contact-options {
+    margin-top: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.contact-link {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.mail-link {
+    background-color: #2980b9;
+}
+
+.mail-link:hover {
+    background-color: #1f6391;
+}
+
+.wa-link {
+    background-color: #27ae60;
+}
+
+.wa-link:hover {
+    background-color: #1e8449;
 }

@@ -1,3 +1,16 @@
+<?php
+session_start();
+include_once __DIR__ . "/../Model/Veterinarian.php";
+
+if (!isset($_SESSION["user_mail"]) && !isset($_SESSION["user_license"])) {
+    header("Location: login.php");
+    exit();
+}
+
+$is_vet = !empty($_SESSION["user_license"]) && !isset($_SESSION["user_mail"]);
+$emergency_guides = getAllEmergencyGuides($conn);
+$edit_id = isset($_GET["edit_id"]) ? (int)$_GET["edit_id"] : 0;
+?>
 <!DOCTYPE html>
 <html>
 
@@ -17,10 +30,14 @@
         <div class="sidebar">
             <a href="vet_awareness.php">Healthcare Awareness</a>
             <a href="vet_consultation.php">Vet Consultation</a>
-            <a href="pet_problem_share.php">Share Pet Problem</a>
             <a href="vet_guidance.php">Medical Guidance</a>
             <a href="emergency_care.php">Emergency Care</a>
-            <a href="vet_login.php">Vet Login / Register</a>
+            <?php if ($is_vet): ?>
+                <a href="account_manage.php">My Posts (Profile)</a>
+                <a href="../Controller/VetController.php?action=vet_logout">Vet Logout</a>
+            <?php else: ?>
+                <a href="vet_login.php">Vet Login</a>
+            <?php endif; ?>
             <a href="dashboard.php">Back to Dashboard</a>
         </div>
 
@@ -33,6 +50,47 @@
                 <p>Hotline: +880 1700-000000</p>
                 <p>Nearest Vet Emergency Center: Central Pet Hospital, Dhanmondi, Dhaka</p>
             </div>
+
+            <?php foreach ($emergency_guides as $guide): ?>
+                <div class="post">
+                    <?php if ($is_vet && $edit_id === (int)$guide["id"] && $guide["vet_license"] === $_SESSION["user_license"]): ?>
+                        <form action="../Controller/VetController.php" method="POST">
+                            <input type="hidden" name="action" value="edit_emergency">
+                            <input type="hidden" name="id" value="<?php echo (int)$guide["id"]; ?>">
+                            <input type="hidden" name="redirect_to" value="emergency_care.php">
+
+                            <label>Emergency Situation:</label>
+                            <input type="text" name="situation" value="<?php echo htmlspecialchars($guide["situation"]); ?>" required>
+
+                            <label>Immediate First-Aid Steps:</label>
+                            <textarea name="first_aid" rows="3" required><?php echo htmlspecialchars($guide["first_aid"]); ?></textarea>
+
+                            <label>When to Seek Urgent Medical Attention:</label>
+                            <textarea name="urgent_care" rows="3" required><?php echo htmlspecialchars($guide["urgent_care"]); ?></textarea>
+
+                            <button type="submit">Save Changes</button>
+                            <a href="emergency_care.php" style="margin-left: 10px; color: #355c4b;">Cancel</a>
+                        </form>
+                    <?php else: ?>
+                        <h4><?php echo htmlspecialchars($guide["situation"]); ?></h4>
+                        <p><strong>Immediate Action:</strong> <?php echo htmlspecialchars($guide["first_aid"]); ?></p>
+                        <p><strong>Medical Attention:</strong> <?php echo htmlspecialchars($guide["urgent_care"]); ?></p>
+                        <p><small>Published by: <?php echo htmlspecialchars($guide["fullname"] ?: $guide["vet_license"]); ?> | <?php echo htmlspecialchars($guide["created_at"]); ?></small></p>
+
+                        <?php if ($is_vet && $guide["vet_license"] === $_SESSION["user_license"]): ?>
+                            <div style="margin-top: 10px;">
+                                <a href="emergency_care.php?edit_id=<?php echo (int)$guide["id"]; ?>" style="color: #355c4b; font-weight: bold; margin-right: 12px;">Edit</a>
+                                <form action="../Controller/VetController.php" method="POST" style="display:inline;" onsubmit="return confirm('Delete this emergency guide?');">
+                                    <input type="hidden" name="action" value="delete_emergency">
+                                    <input type="hidden" name="id" value="<?php echo (int)$guide["id"]; ?>">
+                                    <input type="hidden" name="redirect_to" value="emergency_care.php">
+                                    <button type="submit" style="background-color: #c0392b; padding: 6px 12px; margin: 0;">Delete</button>
+                                </form>
+                            </div>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </div>
+            <?php endforeach; ?>
 
             <div class="post">
                 <h4>Severe Bleeding or Road Injury</h4>
@@ -54,20 +112,27 @@
 
             <h3>Publish New Emergency Guideline</h3>
 
-            <form>
+            <?php if ($is_vet): ?>
+                <form action="../Controller/VetController.php" method="POST">
+                    <input type="hidden" name="action" value="publish_emergency">
 
-                <label>Emergency Situation:</label>
-                <input type="text" placeholder="Example: Choking or Sudden Seizure">
+                    <label>Emergency Situation:</label>
+                    <input type="text" name="situation" placeholder="Example: Choking or Sudden Seizure" required>
 
-                <label>Immediate First-Aid Steps:</label>
-                <textarea rows="3" placeholder="Write immediate steps pet owners should take"></textarea>
+                    <label>Immediate First-Aid Steps:</label>
+                    <textarea name="first_aid" rows="3" placeholder="Write immediate steps pet owners should take" required></textarea>
 
-                <label>When to Seek Urgent Medical Attention:</label>
-                <textarea rows="3" placeholder="Describe warning signs and hospital instructions"></textarea>
+                    <label>When to Seek Urgent Medical Attention:</label>
+                    <textarea name="urgent_care" rows="3" placeholder="Describe warning signs and hospital instructions" required></textarea>
 
-                <button type="button">Publish Emergency Guide</button>
+                    <button type="submit">Publish Emergency Guide</button>
 
-            </form>
+                </form>
+            <?php else: ?>
+                <div class="post">
+                    <p>Only licensed veterinarians can publish emergency care guidelines. Please <a href="vet_login.php">login as a Veterinarian</a> to publish.</p>
+                </div>
+            <?php endif; ?>
 
         </div>
 
