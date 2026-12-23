@@ -19,7 +19,7 @@ function sendSmtpCommand($socket, $command, $expectedCode) {
 
 function sendVetMail($toEmail, $toName, $subject, $body) {
     $fromEmail = "ee8991471@gmail.com";
-    $appPassword = str_replace(" ", "", "bzce drbr vtpg tbqg");
+    $appPassword = str_replace(" ", "", "APP ID");
 
     $socket = @stream_socket_client("ssl://smtp.gmail.com:465", $errno, $errstr, 15);
     if (!$socket) {
